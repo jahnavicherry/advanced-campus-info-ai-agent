@@ -39,15 +39,29 @@ class MetadataExtractor:
             default_metadata = {}
             
         for doc in documents:
-            # Example: Ensure source is tracked
-            if "source" not in doc.metadata:
-                doc.metadata["source"] = "unknown"
+            # 1. Source file name
+            source_path = doc.metadata.get("source", "unknown")
+            file_name = source_path.replace("\\", "/").split("/")[-1] if source_path != "unknown" else "unknown"
+            doc.metadata["source_file_name"] = file_name
+            
+            # 2. Page number (PyPDFLoader usually adds 'page' to metadata)
+            if "page" in doc.metadata:
+                # Add 1 since PyPDFLoader page numbers are 0-indexed usually,
+                # but we'll just store whatever is there as standard practice
+                doc.metadata["page_number"] = doc.metadata["page"]
+            else:
+                doc.metadata["page_number"] = "unknown"
+                
+            # 3. Document type
+            if file_name.lower().endswith(".pdf"):
+                doc.metadata["document_type"] = "pdf"
+            else:
+                # Default fallback 
+                doc.metadata["document_type"] = "unknown"
                 
             # Add any default metadata provided
             for key, value in default_metadata.items():
                 if key not in doc.metadata:
                     doc.metadata[key] = value
                     
-            # Custom extraction logic (e.g., regex to find dates or departments in doc.page_content) could go here
-            
         return documents
