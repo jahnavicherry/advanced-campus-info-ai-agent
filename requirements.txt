@@ -1,0 +1,35 @@
+# Backend framework
+fastapi>=0.110.0
+uvicorn>=0.28.0
+
+# Frontend framework
+streamlit>=1.32.0
+
+# LangChain Core Ecosystem
+langchain>=0.1.13
+langchain-core>=0.1.33
+langchain-community>=0.0.29
+
+# LangChain specific wrappers
+langchain-text-splitters>=0.0.1
+langchain-huggingface>=0.0.1
+
+# Document Loaders & Scraper
+pypdf>=4.1.0        # Used by PyPDFLoader
+beautifulsoup4>=4.12.3  # Used by WebScraperLoader
+requests>=2.31.0
+
+# Embeddings & Models
+sentence-transformers>=2.5.1
+transformers>=4.38.2
+torch>=2.2.1
+
+# Vector Database
+faiss-cpu>=1.8.0
+
+# Data Validation and Configs
+pydantic>=2.6.4
+pydantic-settings>=2.2.1
+
+# Utilities
+python-dotenv>=1.0.1
